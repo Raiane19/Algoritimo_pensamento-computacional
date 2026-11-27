@@ -1,0 +1,95 @@
+
+#include <stdio.h>
+
+int main() {
+
+    int A[3][5], B[3][5];
+    int soma[3][5], subtracao[3][5];
+    int multiplicacao[3][5];
+    float divisao[3][5];
+
+    int i, j;
+
+    // Entrada da primeira matriz
+    printf("Digite os elementos da primeira matriz:\n");
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 5; j++) {
+            printf("A[%d][%d]: ", i, j);
+            scanf("%d", &A[i][j]);
+        }
+    }
+
+    // Entrada da segunda matriz
+    printf("\nDigite os elementos da segunda matriz:\n");
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 5; j++) {
+            printf("B[%d][%d]: ", i, j);
+            scanf("%d", &B[i][j]);
+        }
+    }
+
+    // Realizando as operacoes
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 5; j++) {
+
+            soma[i][j] = A[i][j] + B[i][j];
+
+            subtracao[i][j] = A[i][j] - B[i][j];
+
+            multiplicacao[i][j] = A[i][j] * B[i][j];
+
+            if (B[i][j] != 0) {
+                divisao[i][j] = (float) A[i][j] / B[i][j];
+            }
+        }
+    }
+
+    // Exibindo a soma
+    printf("\n===== SOMA =====\n");
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 5; j++) {
+            printf("%5d", soma[i][j]);
+        }
+        printf("\n");
+    }
+
+    // Exibindo a subtracao
+    printf("\n===== SUBTRACAO =====\n");
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 5; j++) {
+            printf("%5d", subtracao[i][j]);
+        }
+        printf("\n");
+    }
+
+    // Exibindo a multiplicacao
+    printf("\n===== MULTIPLICACAO =====\n");
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 5; j++) {
+            printf("%5d", multiplicacao[i][j]);
+        }
+        printf("\n");
+    }
+
+    // Exibindo a divisao
+    printf("\n===== DIVISAO =====\n");
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 5; j++) {
+
+            if (B[i][j] != 0) {
+                printf("%8.2f", divisao[i][j]);
+            } else {
+                printf("%8s", "Indef.");
+            }
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
