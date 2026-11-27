@@ -1,0 +1,127 @@
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 100
+
+// Estrutura para armazenar os dados dos itens
+typedef struct {
+    char nome[50];
+    int quantidade;
+} Item;
+
+// Funcao para cadastrar itens
+void cadastrarItem(Item estoque[], int *total) {
+
+    if (*total >= MAX) {
+        printf("\nEstoque cheio! Limite de 100 itens.\n");
+        return;
+    }
+
+    printf("\nDigite o nome do item: ");
+    scanf(" %49[^\n]", estoque[*total].nome);
+
+    printf("Digite a quantidade: ");
+    scanf("%d", &estoque[*total].quantidade);
+
+    (*total)++;
+
+    printf("\nItem cadastrado com sucesso!\n");
+}
+
+// Funcao para listar os itens
+void listarItens(Item estoque[], int total) {
+
+    int i;
+
+    if (total == 0) {
+        printf("\nNenhum item cadastrado.\n");
+        return;
+    }
+
+    printf("\n===== LISTA DE ESTOQUE =====\n");
+
+    for (i = 0; i < total; i++) {
+
+        printf("\nItem %d\n", i + 1);
+        printf("Nome: %s\n", estoque[i].nome);
+        printf("Quantidade: %d\n", estoque[i].quantidade);
+    }
+}
+
+// Funcao para excluir um item
+void excluirItem(Item estoque[], int *total) {
+
+    int codigo;
+    int i;
+
+    if (*total == 0) {
+        printf("\nNao existem itens para excluir.\n");
+        return;
+    }
+
+    listarItens(estoque, *total);
+
+    printf("\nDigite o numero do item que deseja excluir: ");
+    scanf("%d", &codigo);
+
+    if (codigo < 1 || codigo > *total) {
+        printf("\nCodigo invalido!\n");
+        return;
+    }
+
+    // Deslocando os itens para preencher a posicao excluida
+    for (i = codigo - 1; i < *total - 1; i++) {
+        estoque[i] = estoque[i + 1];
+    }
+
+    (*total)--;
+
+    printf("\nItem excluido com sucesso!\n");
+}
+
+// Funcao principal
+int main() {
+
+    Item estoque[MAX];
+
+    int total = 0;
+    int opcao;
+
+    do {
+
+        printf("\n===== SISTEMA DE ESTOQUE =====\n");
+        printf("1 - Cadastrar item\n");
+        printf("2 - Listar itens\n");
+        printf("3 - Excluir item\n");
+        printf("0 - Sair\n");
+
+        printf("\nEscolha uma opcao: ");
+        scanf("%d", &opcao);
+
+        switch (opcao) {
+
+            case 1:
+                cadastrarItem(estoque, &total);
+                break;
+
+            case 2:
+                listarItens(estoque, total);
+                break;
+
+            case 3:
+                excluirItem(estoque, &total);
+                break;
+
+            case 0:
+                printf("\nEncerrando o sistema...\n");
+                break;
+
+            default:
+                printf("\nOpcao invalida! Tente novamente.\n");
+        }
+
+    } while (opcao != 0);
+
+    return 0;
+}
